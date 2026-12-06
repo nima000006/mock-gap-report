@@ -1,0 +1,41 @@
+{
+  "name": "mock-gap-report-mvp",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && npm run build:lib && vite build",
+    "test": "node --test tests/recorder.test.ts",
+    "test:e2e": "playwright test",
+    "test:evidence": "node scripts/verify-gate.mjs",
+    "build:lib": "tsc src/recorder.ts --target es2022 --module esnext --moduleResolution bundler --strict --skipLibCheck --declaration --outDir lib"
+  },
+  "dependencies": {
+    "msw": "2.13.4"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.61.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.1",
+    "@types/node": "^24.0.0"
+  },
+  "msw": {
+    "workerDirectory": [
+      "public"
+    ]
+  },
+  "exports": {
+    ".": {
+      "types": "./lib/recorder.d.ts",
+      "import": "./lib/recorder.js"
+    }
+  },
+  "files": [
+    "lib/",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22.18.0 <23 || >=24.0.0"
+  }
+}

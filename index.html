@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mock Gap Report | Interactive demo</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow"><span aria-hidden="true">●</span> DEVELOPER TOOLS / WORKFLOW CHECK</p>
+        <h1>Mock Gap Report</h1>
+        <p class="lead">Find out which API calls in your demo aren’t mocked.</p>
+        <p class="muted">Three synthetic admin workflows. Requests stay on this demo’s origin.</p>
+      </header>
+      <section class="panel controls" aria-labelledby="test-heading">
+        <div>
+          <h2 id="test-heading">Test your mock coverage</h2>
+          <label for="remove-mock" class="switch"><input id="remove-mock" type="checkbox" checked> Omit the student filters mock</label>
+        </div>
+        <button id="run" disabled>Run scenarios</button>
+      </section>
+      <p class="summary" id="status" role="status">Starting browser mock service…</p>
+      <section class="panels" aria-label="Report">
+        <div class="panel">
+          <h2>API calls by scenario</h2>
+          <div id="results"><p class="muted">Run the scenarios to see real MSW events here.</p></div>
+        </div>
+        <div class="panel">
+          <div class="report-heading"><h2>Markdown for a PR</h2><button id="copy" disabled>Copy</button></div>
+          <pre id="markdown">Your report will appear here.</pre>
+          <p class="fineprint">No headers, query strings, bodies, or actual record IDs in the report.</p>
+          <p id="copy-status" role="status"></p>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
